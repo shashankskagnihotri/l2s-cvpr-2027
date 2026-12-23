@@ -97,3 +97,14 @@ footer .wrap>a{margin-left:auto;white-space:nowrap}
 @media(max-width:400px){.math,.downloads{font-size:.9em}nav{column-gap:8px;font-size:.88rem}}
 
 @media (max-width:359px){nav{display:grid;grid-template-columns:repeat(3,max-content);justify-content:start;column-gap:15px}}
+#filters{display:flex;align-items:end;gap:14px;flex-wrap:wrap;margin:1.2em 0}
+#filters label{display:grid;font-size:.94em}
+#filters :is(select,button){border:1px solid var(--sea);background:white;font:inherit;color:inherit;padding:.45em;min-height:44px;max-width:100%;border-radius:4px;cursor:pointer}
+#filters button{background:var(--ink);color:white;padding:7px 16px;font-weight:650}
+#filters button:hover{background:var(--sea)}
+.data{max-height:24em;overflow:auto;background:white;margin-bottom:1.2em;overscroll-behavior:contain}
+.data table{border-collapse:collapse;min-width:100%;font-size:.92em;white-space:nowrap;font-variant-numeric:tabular-nums}
+th,td{text-align:left;border-bottom:1px solid var(--rule);padding:.53em .75em}
+th{position:sticky;top:0;background:var(--ink);color:white}
+td:nth-child(3){font-weight:750}
+tr:hover td{background:#fff3cc}

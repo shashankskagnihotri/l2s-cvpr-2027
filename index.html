@@ -11,6 +11,8 @@
 <link rel="stylesheet" href="style.css">
 <script defer src="depth.js"></script>
 <style>:focus-visible{outline:3px solid #c33b20;outline-offset:5px}</style>
+<script defer src="records.js"></script>
+<script defer src="results.js"></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip navigation</a>
@@ -68,6 +70,14 @@
 </div>
 <div class="rules">
 <h3>How the challenge works</h3>
+<details id="history"><summary>Explore past RAWDet-7 results</summary>
+<p>These are the authors’ public validation results from the <a href="https://github.com/Mishalfatima/RawDet-7/blob/1e025fdfcb4e8d537ea64abdf91a3dcd652c5e8d/neurips_paper_plotting.ipynb">plotting data</a> and <a href="https://openreview.net/pdf?id=UHTJrsYieo">Tables 2 and 4</a>. Historical log + gamma runs learned the exponent. The challenge fixes it for every team.</p>
+<p>The Grounding CSV overlaps Table 2 in 17 places. Both sources are available for comparison. Missing AP95 values are marked n/a.</p>
+<form id="filters" aria-label="Historical results filters"></form>
+<p id="count" aria-live="polite"></p>
+<div class="data" tabindex="0" role="region" aria-label="Scrollable public benchmark results"><table aria-label="Historical validation AP"><thead><tr><th>Detector</th><th>Bits</th><th>AP</th><th>AP50</th><th>AP75</th><th>AP95</th><th>Mapping</th><th>Input</th><th>Training</th><th>Validation</th><th>Record</th></tr></thead><tbody id="rows"></tbody></table></div>
+<noscript>Enable JavaScript for filters or use the source links above.</noscript>
+</details>
 <details><summary>Which data can I use?</summary>
 <p>The labeled split called “test” in some releases is public validation. Use it for local evaluation. Organizers evaluate submitted detectors on a private test set. Declare all training data and pretrained weights. Training on evaluation scenes, matching images against other versions and storing answers for particular scenes are prohibited.</p>
 <p>Read the <a href="https://data.dws.informatik.uni-mannheim.de/machinelearning/RawDet-7/">Mannheim download instructions</a>.</p></details>
