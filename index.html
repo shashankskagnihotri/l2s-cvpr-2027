@@ -42,7 +42,7 @@
 <p class="lead">Can your detector still find the bus at four bits?</p>
 <p>Train on <strong>24,864</strong> paired RAW and sRGB images. Check your detector on the <strong>7,688</strong> public validation images. Look for cars, trucks, trams, people, bicycles, motorcycles and buses across cameras, day and night.</p>
 <p>We’ll run your detector on the same scenes at <strong>4, 6 and 8 bits</strong> using a fixed log + gamma transform. Test annotations stay with the organizers. The lower depths carry more weight.</p>
-<div class="downloads"><a class="dataset" href="https://huggingface.co/datasets/shashankskagnihotri/RawDet-7">Get RAWDet-7</a><a href="https://openreview.net/pdf?id=UHTJrsYieo">Dataset paper</a><a href="https://github.com/Mishalfatima/RawDet-7">Paper code</a></div>
+<div class="downloads"><a class="dataset" href="https://huggingface.co/datasets/shashankskagnihotri/RawDet-7">Get RAWDet-7</a><a href="https://github.com/shashankskagnihotri/l2s-rawdet7">Starter kit</a><a href="https://openreview.net/pdf?id=UHTJrsYieo">Dataset paper</a><a href="https://github.com/Mishalfatima/RawDet-7">Paper code</a></div>
 </div>
 <figure>
 <svg viewBox="0 0 450 250" role="img" aria-labelledby="picture caption">
@@ -71,7 +71,7 @@
 <div class="rules">
 <h3>How the challenge works</h3>
 <details id="history"><summary>Explore past RAWDet-7 results</summary>
-<p>These are the authors’ public validation results from the <a href="https://github.com/Mishalfatima/RawDet-7/blob/1e025fdfcb4e8d537ea64abdf91a3dcd652c5e8d/neurips_paper_plotting.ipynb">plotting data</a> and <a href="https://openreview.net/pdf?id=UHTJrsYieo">Tables 2 and 4</a>. Historical log + gamma runs learned the exponent. The challenge fixes it for every team.</p>
+<p>These are the authors’ public validation results from the <a href="https://github.com/shashankskagnihotri/l2s-rawdet7/tree/main/rawdet7/results">plotting data</a> and <a href="https://openreview.net/pdf?id=UHTJrsYieo">Tables 2 and 4</a>. Historical log + gamma runs learned the exponent. The challenge fixes it for every team. The <a href="https://github.com/shashankskagnihotri/l2s-rawdet7/blob/main/BENCHMARKS.md">provisional transform</a> uses gamma 0.9436816 at every depth, calibrated on public training pixels only.</p>
 <p>The Grounding CSV overlaps Table 2 in 17 places. Both sources are available for comparison. Missing AP95 values are marked n/a.</p>
 <form id="filters" aria-label="Historical results filters"></form>
 <p id="count" aria-live="polite"></p>
@@ -90,7 +90,7 @@
 <p class="math">L2S = 600 / (3/q<sub>4</sub> + 2/q<sub>6</sub> + 1/q<sub>8</sub>)</p>
 <p>Matching the reference at every depth gives 100. Higher scores are better. We’ll show the individual AP values and signed relative gaps alongside the total.</p></details>
 </div>
-<p class="status">Entries are closed while we prepare the evaluation server. <!-- STARTER -->The starter kit is in preparation.<!-- ENDSTARTER --></p>
+<p class="status">Entries are closed while we prepare the evaluation server. You can already <a href="https://github.com/shashankskagnihotri/l2s-rawdet7/blob/main/SUBMISSION.md">check the package format</a> and validate your detector locally.</p>
 </section>
 </div>
 <section class="wrap" id="papers">
