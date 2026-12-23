@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learning to Sense 2.0 | CVPR 2027 workshop proposal, Seattle</title>
+<meta name="description" content="What should a camera measure for a model? A proposed CVPR 2027 workshop on sensor design, learned imaging and the RAWDet-7 low-bit object detection challenge.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="lens.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script defer src="depth.js"></script>
+<style>:focus-visible{outline:3px solid #c33b20;outline-offset:5px}</style>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip navigation</a>
+<header><div class="wrap bar">
+<a class="brand" href="#top"><img width="44" height="44" alt="" src="lens.svg">L2S 2.0</a>
+<nav aria-label="Workshop"><a href="#challenge">Challenge</a><a href="#papers">Papers</a><a href="#program">Program</a><a href="#dates">Dates</a><a href="#people">Organizers</a></nav>
+</div></header>
+<main id="main">
+<div class="wrap poster">
+<div class="title">
+<p class="venue">Proposed workshop at CVPR 2027</p>
+<h1>Learning<br>to Sense 2.0</h1>
+<p class="question">What should a camera measure when a machine is doing the looking?</p>
+<p class="when"><strong>Seattle, in person</strong><br>June 2027. Day, time and room to come.</p>
+</div>
+<img class="scene" src="seattle.svg" width="900" height="630" alt="A cartoon camera in sneakers chasing Seattle's number seven bus, with the Space Needle and Mount Rainier behind it.">
+</div>
+<div class="wrap intro">
+<p>Most cameras make pictures for people. A detector trying to spot a cyclist at dusk might need something quite different from the same sensor.</p>
+<p>Our second <a href="https://sites.google.com/view/l2s-workshop/home">Learning to Sense</a> workshop brings camera designers, imaging researchers and computer vision teams together to ask which measurements matter, what we can discard and how to tell the difference.</p>
+</div>
+<div class="water">
+<section class="wrap" id="challenge">
+<div class="split">
+<div>
+<h2>RAWDet-7 challenge</h2>
+<p class="lead">Can your detector still find the bus at four bits?</p>
+<p>Train on <strong>24,864</strong> paired RAW and sRGB images. Check your detector on the <strong>7,688</strong> public validation images. Look for cars, trucks, trams, people, bicycles, motorcycles and buses across cameras, day and night.</p>
+<p>We’ll run your detector on the same scenes at <strong>4, 6 and 8 bits</strong> using a fixed log + gamma transform. Test annotations stay with the organizers. The lower depths carry more weight.</p>
+<div class="downloads"><a class="dataset" href="https://huggingface.co/datasets/shashankskagnihotri/RawDet-7">Get RAWDet-7</a><a href="https://openreview.net/pdf?id=UHTJrsYieo">Dataset paper</a><a href="https://github.com/Mishalfatima/RawDet-7">Paper code</a></div>
+</div>
+<figure>
+<svg viewBox="0 0 450 250" role="img" aria-labelledby="picture caption">
+<title id="picture">A late evening ferry crossing illustrated with quantized tones</title>
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#113845"/><stop offset="1" stop-color="#e4f8e9"/></linearGradient>
+<clipPath id="frame"><path d="M5 38Q7 7 42 7L410 4Q445 5 445 43V211Q445 242 407 243L40 246Q5 245 5 202Z"/></clipPath></defs>
+<g id="view" clip-path="url(#frame)">
+<path fill="url(#sky)" d="M0 0H450V195H0Z"/>
+<circle cx="345" cy="93" r="44" fill="#fcfcf3"/>
+<path fill="#619599" d="M0 160l80-51 49 24 102-66 96 76 41-11 82 29v40H0"/>
+<path fill="#f3fff5" d="M166 109l65-42 51 41-47-21 4 16-14-17-20 27 4-16z"/>
+<path fill="#437779" d="M0 145l113-19 47 28 59-22 60 17 106-39 65 23v70H0Z"/>
+<path fill="#194957" d="M0 165h450v90H0z"/>
+<path fill="#659797" d="M28 178h90l-49 4zm272 13h139l-62 5zM85 226h167l-80 5zm185-17h92l-90 3z"/>
+<g fill="#fffdf3" stroke="#10383a" stroke-width="4" stroke-linejoin="round"><path d="M103 166h185l-26 31H130zM123 166v-21h139v21m-102-21v-18h82v18m-38-18V98m-13 12h26"/><path stroke-width="8" d="M140 155h4m18 0h4m18 0h4m18 0h4m18 0h4m18 0h4"/><path stroke="#fff" stroke-width="3" d="M58 199h103m-53 6h116m63-8h22"/></g></g>
+<path d="M5 38Q7 7 42 7L410 4Q445 5 445 43V211Q445 242 407 243L40 246Q5 245 5 202Z" fill="none" stroke="#10383a" stroke-width="5"/>
+</svg>
+<fieldset hidden><legend>Bit depth</legend>
+<label><input name="depth" value="4" type="radio" checked>4 bit</label>
+<label><input name="depth" value="6" type="radio">6 bit</label>
+<label><input name="depth" value="8" type="radio">8 bit</label>
+</fieldset>
+<figcaption id="caption"><span id="levels">Try the evening sky.</span> This drawing illustrates uniform quantization of display colors. The challenge quantizes RAW samples before color reconstruction.</figcaption>
+</figure>
+</div>
+<div class="rules">
+<h3>How the challenge works</h3>
+<details><summary>Which data can I use?</summary>
+<p>The labeled split called “test” in some releases is public validation. Use it for local evaluation. Organizers evaluate submitted detectors on a private test set. Declare all training data and pretrained weights. Training on evaluation scenes, matching images against other versions and storing answers for particular scenes are prohibited.</p>
+<p>Read the <a href="https://data.dws.informatik.uni-mannheim.de/machinelearning/RawDet-7/">Mannheim download instructions</a>.</p></details>
+<details><summary>What does a team submit?</summary>
+<p>Our proposed format is one package with three ONNX detectors and a short description of the method, training data, pretrained weights and compute. Organizers run each detector in isolation with only the assigned bit depth. We will verify leading entries against source code and training records.</p>
+<p>Each registered team can make five quantitative submissions per calendar month across all accounts. Choose one entry for the final ranking. Registration, the submission endpoint and the leaderboard will appear here before entries open.</p></details>
+<details><summary>How is the L2S score calculated?</summary>
+<p>We measure COCO box AP at IoU thresholds 0.50 through 0.95 in steps of 0.05. The reference is a fixed MM-Grounding-DINO detector on sRGB images of the same scenes.</p>
+<p>For each depth <i>b</i>, let <i>q<sub>b</sub></i> be the AP at that depth divided by the positive reference AP, floored at 0.000001. Our proposed score is a weighted harmonic mean.</p>
+<p class="math">L2S = 600 / (3/q<sub>4</sub> + 2/q<sub>6</sub> + 1/q<sub>8</sub>)</p>
+<p>Matching the reference at every depth gives 100. Higher scores are better. We’ll show the individual AP values and signed relative gaps alongside the total.</p></details>
+</div>
+<p class="status">Entries are closed while we prepare the evaluation server. <!-- STARTER -->The starter kit is in preparation.<!-- ENDSTARTER --></p>
+</section>
+</div>
+<section class="wrap" id="papers">
+<h2>Call for papers</h2>
+<p class="lead">A carefully studied failure is welcome here.</p>
+<p class="topics">We’re interested in pixel layouts, color filters, sensor and model co-design, learned image signal processors, low-bit capture and RAW-to-task learning. We welcome benchmarks across cameras and lighting, as well as work on microscopy, terahertz imaging and other sensing modalities.</p>
+<div class="tracks">
+<div><h3>Exploration papers</h3><p>Up to eight pages of main text in CVPR 2027 format. Double-blind review and planned publication in the workshop proceedings. You can submit a paper without entering the challenge.</p></div>
+<div><h3>Challenge abstracts</h3><p>Four pages, single-blind and non-archival. Describe your quantitative entry, training data, compute, results and limitations. Reviewers will consider clarity and reproducibility alongside performance.</p></div>
+</div>
+<p>OpenReview submissions will open later. See the <a href="#dates">proposed deadlines</a>.</p>
+</section>
+<section class="wrap" id="program">
+<div class="split">
+<div><h2>In Seattle</h2><p class="lead">Three invited talks, a room full of posters and time to argue about pixels.</p>
+<p>The five-hour program is planned to include three winning teams’ talks, three contributed talks, a 75-minute poster session with coffee, a panel with audience questions and awards. We’ll publish the detailed schedule once the slot is confirmed.</p></div>
+<div><h3>Invited speakers</h3>
+<dl class="speakers">
+<dt><a href="https://kristinamonakhova.com/kristina/">Kristina Monakhova</a></dt><dd>Cornell University<br>Computational imaging and optics</dd>
+<dt><a href="https://www.mi.t.u-tokyo.ac.jp/harada/">Tatsuya Harada</a></dt><dd>University of Tokyo<br>Vision under distribution shift</dd>
+<dt><a href="https://www.epfl.ch/labs/ivrl/people/susstrunk/">Sabine Süsstrunk</a></dt><dd>EPFL<br>Color, photography and visual representation</dd>
+</dl>
+</div></div>
+</section>
+<section class="wrap" id="dates">
+<h2>Proposed dates</h2>
+<p>These dates are provisional. Deadlines use Anywhere on Earth (UTC−12).</p>
+<div class="tracks">
+<div><h3>Exploration track</h3><dl class="dates">
+<dt>March 8</dt><dd>Paper submission</dd>
+<dt>March 25</dt><dd>Decisions</dd>
+<dt>March 29</dt><dd>Author metadata</dd>
+<dt>April 15</dt><dd>Camera-ready papers</dd>
+</dl></div>
+<div><h3>Challenge track</h3><dl class="dates">
+<dt>January 15</dt><dd>Registration and rules</dd>
+<dt>January 20</dt><dd>Development leaderboard opens</dd>
+<dt>May 14</dt><dd>Abstracts and final entry freeze</dd>
+<dt>May 21</dt><dd>Decisions and provisional results</dd>
+<dt>May 28</dt><dd>Reproducibility checks complete</dd>
+<dt>June 2</dt><dd>Winners announced</dd>
+</dl></div>
+</div>
+<p><strong>June 2027</strong> brings the workshop to Seattle. Date and time to be announced.</p>
+</section>
+<section class="wrap" id="people"><h2>Organizers</h2>
+<dl class="people">
+<dt>University of Siegen</dt><dd><a href="https://scholar.google.com/citations?user=cn7KHEQAAAAJ">Lorena Stracke</a>, <a href="https://scholar.google.com/citations?user=TpsZenwAAAAJ">Jovita Lukasik</a>, <a href="https://www.vsa.informatik.uni-siegen.de/en/moeller-michael">Michael Möller</a></dd>
+<dt>University of Mannheim</dt><dd><a href="https://www.uni-mannheim.de/dws/people/researchers/phd-students/shashank/">Shashank Agnihotri</a>, <a href="https://www.uni-mannheim.de/dws/people/professors/prof-dr-ing-margret-keuper/">Margret Keuper</a> (also MPI for Informatics)</dd>
+<dt>University of Udine</dt><dd><a href="https://altair199797.github.io/">Moritz Nottebaum</a></dd>
+<dt>Seoul National University</dt><dd><a href="https://edw2n.github.io/">Eunsu Baek</a>, <a href="https://sites.google.com/site/hskiminthebody">Hyung-Sin Kim</a></dd>
+<dt>KU Leuven</dt><dd><a href="https://micas.esat.kuleuven.be/team/jonas-crols">Jonas Crols</a>, <a href="https://micas.esat.kuleuven.be/team/chao-fang">Chao Fang</a>, <a href="https://micas.esat.kuleuven.be/team/marian-verhelst">Marian Verhelst</a> (also imec), <a href="https://www.esat.kuleuven.be/psi/TT/">Tinne Tuytelaars</a></dd>
+</dl>
+</section>
+</main>
+<footer><div class="wrap"><img src="lens.svg" alt="" width="58" height="58"><p>Contact <a href="mailto:lorena.stracke@uni-siegen.de">Lorena Stracke</a> about the workshop or <a href="mailto:shashank.agnihotri@uni-mannheim.de">Shashank Agnihotri</a> about the challenge.</p><a href="#top">Back to top</a></div></footer>
+</body></html>
