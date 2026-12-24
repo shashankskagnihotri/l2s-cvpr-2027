@@ -1,0 +1,104 @@
+/* Team accounts use the workshop's palette, fonts and navigation. */
+[hidden] {display:none!important}
+.visually-hidden {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(100%)}
+main.wrap {max-width:980px;padding-bottom:4em;overflow-wrap:anywhere}
+.team-heading {display:grid;grid-template-columns:1fr 32%;align-items:center;gap:1em;padding:1.75em 0}
+.team-heading h1 {font-size:clamp(2.6rem,6.6vw,4.7rem);white-space:normal}
+.team-heading .lead {margin:.55em 0 0;font-size:clamp(1.18rem,2.1vw,1.56rem)}
+.team-heading img {width:100%;height:auto;transform:rotate(2deg)}
+.team-heading .venue {margin:0 0 .64em}
+h2 {font-size:clamp(2.1rem,4vw,3rem);margin:.35em 0}
+h3 {font-size:1.35em;margin-top:1.3em}
+#registration-closed,#region-notice,.registration-spam-notice {
+    margin:0;padding:1em 1.15em;background:var(--cloud);border-left:6px solid var(--sea)
+}
+#registration-closed strong {margin-right:.16em}
+#portal-loading {margin:1em 0}
+fieldset {display:block;min-inline-size:0;padding:0;margin:0}
+legend {clip-path:none;position:static;padding:0;font-weight:780;line-height:1.25}
+button,input {color:inherit;font:inherit}
+button {border:0;cursor:pointer;background:transparent;padding:.52em 1em;font-weight:720;min-height:44px}
+button:disabled,input:disabled,#team-controls:disabled label {cursor:not-allowed}
+button:disabled {color:#465f61}
+.auth-tabs {display:flex;align-items:end;border-bottom:1px solid var(--rule);margin:1.4em 0 1.1em;gap:1.5em}
+.auth-tab {padding:.6em 0;border-bottom:4px solid transparent;font-size:1.2em}
+.auth-tab[aria-selected="true"] {border-color:var(--sun);color:var(--ink)}
+.auth-tab:hover:enabled,.text-button:hover:enabled {color:#ac311b}
+.intro-text,.confirmation-field label,.field-help {max-width:74ch}
+.form-section {margin-top:2em}
+.form-section>legend {display:flex;align-items:center;font-size:1.38em;gap:.45em;margin-bottom:.6em;letter-spacing:-.02em}
+.form-step {color:var(--sea);font:1.14em/1 Lilita,Arial,sans-serif}
+.required-marker,.field-error,[data-state="error"] {color:#a12718}
+.form-grid,.dashboard-content-grid,.team-summary {display:grid;gap:1em 1.5em;align-items:start}
+.two-fields,.dashboard-content-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+.member-fields,.three-fields,.team-summary {grid-template-columns:repeat(3,minmax(0,1fr))}
+label {display:block;min-height:0;margin:0 0 .3em;font-size:1em}
+input:not([type="checkbox"]) {
+    width:100%;height:auto;min-height:48px;padding:.52em .7em;
+    border:1.5px solid var(--sea);background:white;border-radius:4px
+}
+input:not([type="checkbox"]):disabled,input[readonly] {background:#f6faf9;border-color:#94afac}
+input[aria-invalid="true"] {border-color:#a12718}
+small,.field-help,.member-requirement,.member-count-copy,.field-error {font-size:.92em;color:#345a5a}
+small,.field-error {display:block;margin:.42em 0 0}
+.field-error {font-weight:690;color:#a12718}
+.field-error:empty,.form-status:empty {display:none}
+.field-help {margin:0 0 .55em}
+.track-option,.confirmation-field label {display:flex;font-weight:510;align-items:flex-start;gap:.65em}
+input[type="checkbox"] {flex:none;margin-top:.18em;width:1.25em;height:1.25em}
+.member-editor-toolbar,.form-actions,.dashboard-header,.edit-form-heading,.security-callout {
+    display:flex;align-items:center;gap:.55em 1em;flex-wrap:wrap
+}
+.member-editor-toolbar,.security-callout,.dashboard-header,.edit-form-heading {justify-content:space-between;margin:1.1em 0 1.25em}
+.member-slot {padding:0 0 1.3em}
+.member-slot>legend {font-size:1.08em;display:block;width:100%;border-top:1px solid var(--rule);padding:.9em 0 .7em}
+.member-number {display:none}
+.member-requirement {font-size:.84em;font-weight:540;margin-left:.4em}
+.member-fields label {font-size:.94em}
+.button {border:2px solid currentColor;border-radius:6px 9px 5px 10px}
+.button.primary {background:var(--sun)}
+.button:enabled:hover {background:var(--ink);border-color:var(--ink);color:white}
+.button:disabled {background:#eff4f3;border-color:#94afac}
+.text-button {text-decoration:underline;text-underline-offset:.2em;color:var(--sea);padding-left:0;padding-right:0}
+.confirmation-field label {font-weight:500}
+.registration-action-panel {border-top:1px solid var(--rule);padding-top:1.35em}
+.registration-submit-row,.password-form .button,.form-actions {margin-top:1em}
+.form-status {font-weight:650}
+[data-state="warning"] {color:#83430a}
+[data-state="success"] {color:var(--sea)}
+.narrow-form-panel {max-width:32em}
+.narrow-form-panel .form-field + .form-field {margin-top:.85em}
+.team-summary {margin:1.4em 0}
+.team-summary dt {color:var(--sea)}
+.dashboard-list {padding-left:1.2em}
+.table-wrapper {overflow-x:auto;margin-bottom:1.5em}
+.member-table {border-collapse:collapse;width:100%}
+.member-table td {font-weight:500}
+.password-form .field-help {margin-top:.6em}
+@media (max-width:760px) {
+    .team-heading {grid-template-columns:1fr 27%;gap:.6em;padding:1.4em 0}
+    .team-heading h1 {font-size:clamp(2.4rem,8vw,3.8rem)}
+    .team-heading .lead {font-size:1.1em}
+    .two-fields,.member-fields,.three-fields,.team-summary,.dashboard-content-grid {grid-template-columns:minmax(0,1fr)}
+    .auth-tabs {gap:1em}
+    .auth-tab {font-size:1.1em}
+    .form-grid {gap:.8em}
+    .member-slot {padding-bottom:1.8em}
+    .member-fields label {font-size:1em}
+    footer .wrap img {display:none}
+}
+@media (max-width:480px) {
+    .team-heading {position:relative;display:block}
+    .team-heading img {position:absolute;right:0;top:3.1em;width:35%}
+    .team-heading h1 {max-width:64%;font-size:clamp(2rem,9.8vw,2.8rem)}
+    .team-heading .lead {margin-top:.85em}
+    .form-section>legend {font-size:1.22em}
+    .member-editor-toolbar {align-items:start;gap:.6em}
+    .member-editor-toolbar .member-count-copy {font-size:.9em}
+    .auth-tabs {margin-top:1em}
+    #registration-closed {padding:.85em}
+    #registration-closed strong {display:block;margin-bottom:.22em}
+}
+#submission-session {max-width:65ch}
+#session-display {max-width:34em;margin-top:1em}
+#session-token {font:1rem/1.4 monospace}

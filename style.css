@@ -108,4 +108,4 @@ th,td{text-align:left;border-bottom:1px solid var(--rule);padding:.53em .75em}
 th{position:sticky;top:0;background:var(--ink);color:white}
 td:nth-child(3){font-weight:750}
 tr:hover td{background:#fff3cc}
-#leaderboard td:nth-child(n+10){white-space:normal;min-width:16em;max-width:29em;overflow-wrap:anywhere}
+#leaderboard td:nth-child(2),#leaderboard td:nth-child(n+10){white-space:normal;min-width:16em;max-width:29em;overflow-wrap:anywhere}

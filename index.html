@@ -84,7 +84,7 @@
 <p>Read the <a href="https://data.dws.informatik.uni-mannheim.de/machinelearning/RawDet-7/">Mannheim download instructions</a>.</p></details>
 <details><summary>What does a team submit?</summary>
 <p>Our proposed format is one package with three ONNX detectors and a short description of the method, training data, pretrained weights and compute. Organizers run each detector in isolation with only the assigned bit depth. We will verify leading entries against source code and training records.</p>
-<p>Each registered team can make five quantitative submissions per calendar month across all accounts. Choose one entry for the final ranking. Registration and the submission endpoint will appear here before entries open. We will publish team names, methods, training data and pretrained weights alongside the results.</p></details>
+<p>Each registered team can make five quantitative submissions per calendar month across all accounts. Choose one entry for the final ranking. One team ID covers all three depths. We will show the ID, team name, method, training data and pretrained weights alongside the results. Member names and contact details stay private.</p></details>
 <details><summary>How is the L2S score calculated?</summary>
 <p>We measure COCO box AP at IoU thresholds 0.50 through 0.95 in steps of 0.05. The reference is a fixed MM-Grounding-DINO detector on sRGB images of the same scenes.</p>
 <p>For each depth <i>b</i>, let <i>q<sub>b</sub></i> be the AP at that depth divided by the positive reference AP, floored at 0.000001. Our proposed score is a weighted harmonic mean.</p>
@@ -98,7 +98,7 @@
 <p>AP is on a 0 to 1 scale. Each gap is 1 − AP / reference AP. A negative gap means a detector beat the sRGB reference. Final standings follow the entry freeze and reproducibility checks.</p>
 </details>
 </div>
-<p class="status">Entries are closed while we prepare the evaluation server. You can already <a href="https://github.com/shashankskagnihotri/l2s-rawdet7/blob/main/SUBMISSION.md">check the package format</a> and validate your detector locally.</p>
+<p class="status">Registration and submissions are closed. <a href="team-registration.html">Preview team registration</a> or <a href="https://github.com/shashankskagnihotri/l2s-rawdet7/blob/main/SUBMISSION.md">check the package format</a> and validate your detector locally.</p>
 </section>
 </div>
 <section class="wrap" id="papers">
