@@ -55,11 +55,8 @@ details p{max-width:74ch;margin:0 0 1em}
 .math{font-weight:740}
 .status{margin-bottom:0}
 dl,dd{margin:0}
-.speakers dt{font-size:1.14em;margin-top:.85em}
-.speakers dd{font-size:.95em}
-.dates,.people{display:grid;grid-template-columns:max-content auto;gap:.62em 1.7em}
+.dates{display:grid;grid-template-columns:max-content auto;gap:.62em 1.7em}
 dt{font-weight:730}
-.people{row-gap:1.25em}
 footer{background:var(--sun);font-weight:600}
 footer .wrap{gap:1.2em;padding:1.8em 0}
 footer a{color:var(--ink)}
@@ -80,14 +77,13 @@ footer .wrap>a{margin-left:auto;white-space:nowrap}
  nav a{padding:.35em 0}
  .brand{font-size:1.4rem}
  .brand img{width:34px;height:34px}
- .poster,.intro,.split,.tracks,.people{display:block}
+ .poster,.intro,.split,.tracks{display:block}
  h1{font-size:clamp(50px,15.7vw,88px)}
  .poster{padding:2em 0 .5em}
  .scene{width:100%;margin:0 auto;display:block;max-width:520px}
  .intro{padding:1.6em 0 2em}
  .intro p+p,.tracks div+div,.split div+div{margin-top:1.25em}
  .when{margin-top:.7em}
- .people dd{margin-bottom:1.15em}
  .dates{column-gap:1em}
  footer .wrap{flex-wrap:wrap;gap:0}
  footer .wrap>a{margin:0}
@@ -109,3 +105,92 @@ th{position:sticky;top:0;background:var(--ink);color:white}
 td:nth-child(3){font-weight:750}
 tr:hover td{background:#fff3cc}
 #leaderboard td:nth-child(2),#leaderboard td:nth-child(n+10){white-space:normal;min-width:16em;max-width:29em;overflow-wrap:anywhere}
+/* Each track can be read down one column, with deadlines on the same baseline. */
+.title .downloads{margin-bottom:0}
+#papers .lead{max-width:37em}
+#papers .topics{max-width:80ch}
+#papers .calls{gap:6.5%;margin:2.5em 0 1.6em}
+.calls article{display:flex;flex-direction:column;border-top:3px solid var(--ink);padding-top:1.15em}
+.track-title{display:flex;align-items:center;gap:15px}
+.track-title svg{flex:none}
+.track-title p{margin:0;color:var(--sea);font-weight:770;font-size:.95em}
+.track-title h3{margin:0;font:clamp(1.85rem,2.9vw,2.48rem)/1.08 Lilita,Arial,sans-serif;letter-spacing:0}
+.calls article>p,.calls li,.steps p{font-size:.985em}
+.calls article>p{margin:.5em 0}
+.calls .review{font-weight:750;color:var(--sea);padding:.55em 0;border-bottom:1px solid var(--rule)}
+h4{font-size:1.18em;line-height:1.29;margin:.85em 0 0}
+.calls ul{margin:.6em 0 .4em;padding-left:1.18em}
+.calls li+li{margin-top:.53em}
+.calls li::marker{color:var(--sea)}
+.calls article .due{margin:auto 0 0;padding-top:1.1em}
+.calls article .due strong{display:block;color:var(--sea)}
+.portal{border-top:1px solid var(--rule);padding-top:1.15em;margin-bottom:0}
+.rules{margin-top:2.55em}
+.steps{padding:0;margin:1.25em 0 2.8em;list-style:none;counter-reset:task}
+.steps li{display:flex;align-items:baseline;gap:1em;counter-increment:task;margin:1em 0;border-top:1px solid var(--rule);padding-top:.95em}
+.steps li:before{content:counter(task) ".";font:2rem/1 Lilita,Arial,sans-serif;color:var(--sea);min-width:1.1em}
+.steps li>div{display:grid;grid-template-columns:26% 1fr;column-gap:4%;align-items:baseline}
+.steps h4{margin:0;grid-row:span 2;font-size:1.24em}
+.steps p{grid-column:2;margin:.1em 0 .4em}
+.steps code{font-size:.9em}
+.roster{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.2em 1.4em;margin:2.25em 0;padding:0;list-style:none}
+.roster a{display:flex;align-items:center;gap:clamp(13px,1.3vw,20px);color:inherit;text-decoration:none}
+.roster strong{display:block;line-height:1.15;color:var(--sea);font-size:clamp(1.12rem,1.53vw,1.32rem);font-weight:780}
+.roster a:is(:hover,:focus-visible) strong{color:#ac311b;text-decoration:underline}
+.portrait{display:block;flex:0 0 auto;overflow:hidden;border-radius:50%;width:clamp(80px,7.45vw,103px);aspect-ratio:1;background:var(--cloud)}
+.portrait img{display:block;width:100%;height:100%;object-fit:cover}
+.who>span{display:block;margin-top:.32em;font-size:.92em;line-height:1.31;font-weight:510}
+.guests .portrait{width:clamp(105px,9vw,130px)}
+.guests strong{font-size:clamp(1.3rem,1.8vw,1.56rem)}
+.guests .subject{font-size:.89em;color:#3a595a}
+.guests .who>span:first-of-type{font-weight:720}
+.program-note{display:grid;align-items:baseline;grid-template-columns:1fr 2fr;gap:1em;background:var(--cloud);padding:1.6em 1.9em}
+.program-note h3{font:2.1rem/1.1 Lilita,Arial,sans-serif;margin:0}
+.program-note p,.support p{margin:0}
+.credits{border:0;font-size:.89em}
+.credits summary{font-size:1em}
+.credits p{max-width:89ch}
+section.support{display:flex;align-items:center;gap:clamp(2em,5vw,5em);padding:2.5em 0 3em}
+.funding-mark{padding:clamp(23px,3vw,36px);background:#fff;flex:none}
+.funding-mark img{display:block;width:min(275px,70vw);height:auto}
+.support h2{font-size:clamp(1.85rem,2.7vw,2.35rem);margin-bottom:.4em}
+.support p{max-width:67ch}
+@media(max-width:1100px){
+  .hosts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hosts .portrait{width:96px}
+  .guests a{flex-direction:column;text-align:center;align-items:center}
+  .guests .portrait{width:126px}
+  .program-note{grid-template-columns:1fr 3fr}
+}
+@media(max-width:870px){
+  .steps li>div,.program-note{display:block}
+  .steps h4,.program-note h3{margin-bottom:.52em}
+  .calls .track-title{gap:10px}
+  .track-title svg{width:54px}
+  .track-title h3{font-size:1.72rem}
+}
+@media(max-width:760px){
+  #papers .calls{margin:1.6em 0}
+  .calls article+article{margin-top:2.35em}
+  .track-title h3{font-size:clamp(1.67rem,6.65vw,2.13rem)}
+  .calls .track-title{gap:13px}
+  .title .downloads{font-size:.98em}
+  .steps li{gap:.52em}
+  .steps p{margin-top:.65em}
+  .roster{gap:1.65em 1em;margin:1.7em 0}
+  .hosts .portrait{width:74px}
+  .guests .portrait{width:100px}
+  .guests strong{font-size:1.13rem}
+  .program-note{padding:1.3em}
+  section.support{display:flex;flex-direction:column-reverse;align-items:flex-start;gap:.45em;padding-bottom:1.3em}
+  .funding-mark{align-self:center}
+}
+@media(max-width:615px){
+  .roster{grid-template-columns:1fr}
+  .guests a{flex-direction:row;text-align:left}
+  .roster a{gap:19px}
+  .roster strong{font-size:1.25rem}
+  .hosts .portrait{width:clamp(74px,22vw,90px)}
+  .guests .portrait{width:clamp(89px,27vw,112px)}
+  .steps li:before{font-size:1.7rem}
+}
