@@ -1,15 +1,16 @@
 (() => {
   const panel = document.querySelector('#leaderboard');
+  document.querySelector('nav a[href="#leaderboard"]')?.addEventListener('click', () => {
+    panel.open = true;
+  });
   const endpoint = panel.dataset.url;
   if (!endpoint) return;
   const status = panel.querySelector('#board-status');
-  const scroll = panel.querySelector('.data');
-  status.textContent = 'Open this section to load the latest standings.';
   let loading = false;
   async function refresh() {
     if (!panel.open || loading) return;
     loading = true;
-    scroll.hidden = true;
+    panel.querySelector('tbody').replaceChildren();
     status.textContent = 'Loading development scores…';
     try {
       const response = await fetch(endpoint, {credentials: 'omit', cache: 'no-store', redirect: 'error',
@@ -40,7 +41,6 @@
         }
       }
       panel.querySelector('tbody').replaceWith(body);
-      scroll.hidden = !teams.length;
       status.textContent = teams.length ? 'Best entry per team. Reopen this section to refresh.' :
         'No team has a score yet.';
     } catch (error) {

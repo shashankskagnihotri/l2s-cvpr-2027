@@ -9,8 +9,12 @@ a:hover,summary:hover{color:#ac311b}
 
 .skip{position:absolute;left:1em;top:-6em;background:white;z-index:2;padding:12px}
 .skip:focus{top:0}
-.bar,.brand,nav,.downloads,footer .wrap{display:flex;align-items:center}
+.bar,.marks,.brand,nav,.downloads,footer .wrap{display:flex;align-items:center}
 .bar{justify-content:space-between;padding:1.1em 0;gap:15px}
+.marks{gap:20px}
+.conference{display:block;background:var(--ink);padding:6px 12px;border-radius:6px}
+.conference img{display:block;width:94px;height:auto}
+.conference:hover{background:var(--sea)}
 .brand,nav a{color:var(--ink);text-decoration:none}
 .brand{font:1.7rem Lilita,Arial,sans-serif;gap:9px;white-space:nowrap}
 nav{gap:clamp(16px,2.7vw,44px);font-size:1.04rem}
@@ -62,6 +66,9 @@ footer .wrap{gap:1.2em;padding:1.8em 0}
 footer a{color:var(--ink)}
 footer .wrap>a{margin-left:auto;white-space:nowrap}
 @media(max-width:980px){
+ .marks{gap:12px}
+ .conference img{width:80px}
+ nav{gap:16px;font-size:1rem}
  .split{gap:5%;grid-template-columns:1.1fr 1fr}
  .poster{grid-template-columns:46% 54%}
  .scene{width:103%;margin-left:0}
@@ -70,6 +77,10 @@ footer .wrap>a{margin-left:auto;white-space:nowrap}
  .intro{grid-template-columns:44% 51%}
  .intro p:first-child{font-size:1.16em}
 }
+@media(min-width:761px) and (max-width:890px){
+ .bar{flex-direction:column;align-items:start;gap:12px}
+ .marks,nav{width:100%;justify-content:space-between}
+}
 @media(max-width:760px){
  body{font-size:1.06rem}
  .bar{flex-direction:column;align-items:start;gap:6px;padding:.8em 0 .6em;border-bottom:1px solid var(--rule)}
@@ -77,6 +88,9 @@ footer .wrap>a{margin-left:auto;white-space:nowrap}
  nav a{padding:.35em 0}
  .brand{font-size:1.4rem}
  .brand img{width:34px;height:34px}
+ .marks{width:100%;justify-content:space-between}
+ .conference{padding:5px 10px}
+ .conference img{width:70px}
  .poster,.intro,.split,.tracks{display:block}
  h1{font-size:clamp(50px,15.7vw,88px)}
  .poster{padding:2em 0 .5em}
@@ -92,7 +106,7 @@ footer .wrap>a{margin-left:auto;white-space:nowrap}
 }
 @media(max-width:400px){.math,.downloads{font-size:.9em}nav{column-gap:8px;font-size:.88rem}}
 
-@media (max-width:359px){nav{display:grid;grid-template-columns:repeat(3,max-content);justify-content:start;column-gap:15px}}
+@media(max-width:525px){nav{display:grid;grid-template-columns:repeat(3,max-content);justify-content:space-between}}
 #filters{display:flex;align-items:end;gap:14px;flex-wrap:wrap;margin:1.2em 0}
 #filters label{display:grid;font-size:.94em}
 #filters :is(select,button){border:1px solid var(--sea);background:white;font:inherit;color:inherit;padding:.45em;min-height:44px;max-width:100%;border-radius:4px;cursor:pointer}
@@ -104,7 +118,17 @@ th,td{text-align:left;border-bottom:1px solid var(--rule);padding:.53em .75em}
 th{position:sticky;top:0;background:var(--ink);color:white}
 td:nth-child(3){font-weight:750}
 tr:hover td{background:#fff3cc}
+#leaderboard{margin-top:1.5em;border-block:1px solid var(--rule);scroll-margin-top:1em}
+#leaderboard summary{font-size:1.45em;line-height:1.2;letter-spacing:-.025em}
+#leaderboard summary::after{content:"Show";float:right;font-size:.62em;line-height:1.95;letter-spacing:0;color:var(--sea)}
+#leaderboard[open] summary::after{content:"Hide"}
+#leaderboard p{max-width:89ch}
+#leaderboard .data{margin-bottom:1em}
 #leaderboard td:nth-child(2),#leaderboard td:nth-child(n+10){white-space:normal;min-width:16em;max-width:29em;overflow-wrap:anywhere}
+@media(max-width:525px){
+ #leaderboard summary{font-size:1.15em}
+ #leaderboard summary::after{font-size:.7em;line-height:1.75}
+}
 /* Each track can be read down one column, with deadlines on the same baseline. */
 .title .downloads{margin-bottom:0}
 #papers .lead{max-width:37em}
